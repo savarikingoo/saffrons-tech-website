@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Consultancy | Saffrons Tech Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .services, .team {
+            padding: 60px 0;
+        }
+
+        .services h2, .team h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #003366;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .services h2::after, .team h2::after {
+            content: "";
+            width: 60px;
+            height: 4px;
+            background: #FF9933;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .service-grid, .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card, .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover, .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #FF9933;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            color: #003366;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            color: #003366;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .team-member p {
+            color: #555;
+            font-size: 1rem;
+            margin: 5px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .services h2, .team h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>IT Consultancy & Support</h1>
+        <p>Expert guidance on IT infrastructure, software solutions, and system optimization.</p>
+    </header>
+
+    <div class="container">
+        <!-- Services Section -->
+        <section class="services">
+            <h2>Our IT Consultancy Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Infrastructure Optimization</h3>
+                    <p>Enhancing your IT infrastructure for maximum efficiency and security.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Software Solutions</h3>
+                    <p>Custom software recommendations and integrations to streamline operations.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity Consulting</h3>
+                    <p>Protect your business with expert security assessments and solutions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="ceo.jpg" alt="CEO">
+                    <h3>John Doe</h3>
+                    <p>Founder & CEO</p>
+                    <p>Over 15 years of experience in IT consultancy, leading digital transformation initiatives.</p>
+                </div>
+                <div class="team-member">
+                    <img src="consultant.jpg" alt="IT Consultant">
+                    <h3>Jane Smith</h3>
+                    <p>Senior IT Consultant</p>
+                    <p>Specialist in network security, cloud computing, and IT infrastructure solutions.</p>
+                </div>
+                <div class="team-member">
+                    <img src="security.jpg" alt="Cybersecurity Expert">
+                    <h3>Michael Lee</h3>
+                    <p>Cybersecurity Expert</p>
+                    <p>Expert in data protection, risk assessment, and compliance strategies.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

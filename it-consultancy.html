@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional IT Consultancy Services | Saffrons Tech Solutions</title>
+  <meta name="description" content="Expert IT consultancy services to optimize your business technology. Strategic planning, system audits, and digital transformation solutions.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --light-gray: #e2e8f0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background-color: var(--light);
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header Styles */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    nav ul li {
+      margin-left: 30px;
+    }
+    
+    nav ul li a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+    
+    nav ul li a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s;
+    }
+    
+    nav ul li a:hover:after {
+      width: 100%;
+    }
+    
+    .cta-button {
+      background-color: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    
+    .cta-button:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    /* Hero Section */
+    .consultancy-hero {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9)), 
+                  url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 180px 0 100px;
+      text-align: center;
+    }
+    
+    .consultancy-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .consultancy-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+    
+    .experience-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: white;
+      color: var(--primary);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .experience-badge i {
+      margin-right: 8px;
+      color: var(--secondary);
+    }
+    
+    /* Services Section */
+    .services-section {
+      padding: 100px 0;
+      background-color: white;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 4px;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    
+    .section-title p {
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .service-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 40px 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      border: 1px solid var(--light-gray);
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
+    }
+    
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 1.8rem;
+    }
+    
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+      text-align: center;
+    }
+    
+    .service-card p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .service-features {
+      margin-top: 25px;
+    }
+    
+    .service-features h4 {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+    }
+    
+    .service-features h4 i {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+    
+    .service-features ul {
+      list-style: none;
+      margin-left: 30px;
+    }
+    
+    .service-features li {
+      margin-bottom: 10px;
+      position: relative;
+      color: var(--gray);
+    }
+    
+    .service-features li:before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: -25px;
+      color: var(--primary);
+    }
+    
+    .service-cta {
+      text-align: center;
+      margin-top: 30px;
+    }
+    
+    /* Approach Section */
+    .approach {
+      padding: 100px 0;
+      background-color: var(--light);
+    }
+    
+    .approach-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-top: 50px;
+    }
+    
+    .approach-steps:before {
+      content: '';
+      position: absolute;
+      top: 70px;
+      left: 50px;
+      right: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      z-index: 1;
+    }
+    
+    .approach-step {
+      width: 20%;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    /* Case Studies */
+    .case-studies {
+      padding: 100px 0;
+      background-color: white;
+    }
+    
+    .case-study {
+      display: flex;
+      align-items: center;
+      margin-bottom: 80px;
+      gap: 50px;
+    }
+    
+    .case-study:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    
+    .case-study-image {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .case-study-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s;
+    }
+    
+    .case-study-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    .case-study-content {
+      flex: 1;
+    }
+    
+    .case-study-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    
+    .case-study-content p {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+    
+    .case-study-results {
+      background-color: var(--light);
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+    
+    .case-study-results h4 {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+    
+    .case-study-results ul {
+      list-style: none;
+    }
+    
+    .case-study-results li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 25px;
+      color: var(--gray);
+    }
+    
+    .case-study-results li:before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+    
+    /* CTA Section */
+    .cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      text-align: center;
+    }
+    
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .cta p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .secondary-button {
+      background-color: white;
+      color: var(--primary);
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .secondary-button:hover {
+      background-color: var(--light);
+      transform: translateY(-2px);
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 80px 0 30px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .footer-logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    
+    .footer-logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+    
+    .footer-about p {
+      color: var(--light-gray);
+      margin-bottom: 20px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .footer-links h3, .footer-contact h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .footer-links ul {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    
+    .contact-info {
+      list-style: none;
+    }
+    
+    .contact-info li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .contact-info i {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--light-gray);
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .consultancy-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .approach-steps {
+        flex-wrap: wrap;
+      }
+      
+      .approach-step {
+        width: 50%;
+        margin-bottom: 40px;
+      }
+      
+      .approach-steps:before {
+        display: none;
+      }
+      
+      .case-study, .case-study:nth-child(even) {
+        flex-direction: column;
+      }
+      
+      .case-study-image, .case-study-content {
+        width: 100%;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      
+      nav ul {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 0;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transition: left 0.3s;
+      }
+      
+      nav ul.active {
+        left: 0;
+      }
+      
+      nav ul li {
+        margin: 15px 0;
+      }
+      
+      .consultancy-hero {
+        padding: 150px 0 80px;
+      }
+      
+      .consultancy-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .approach-step {
+        width: 100%;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .consultancy-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .consultancy-hero p, .cta p {
+        font-size: 1rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Saffrons Tech Solutions">
+        <span class="logo-text">Saffrons Tech</span>
+      </a>
+      
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="home.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="consultancy-hero">
+    <div class="container">
+      <div class="experience-badge">
+        <i class="fas fa-medal"></i> 20+ Successful Projects
+      </div>
+      <h1>Strategic IT Consultancy Services</h1>
+      <p>Expert guidance to align your technology with business goals and drive digital transformation</p>
+      <a href="contact.html" class="cta-button">Schedule Consultation</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our IT Consultancy Services</h2>
+        <p>Comprehensive technology consulting to optimize your business operations and growth</p>
+      </div>
+      
+      <div class="services-grid">
+        <!-- IT Strategy -->
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-chess"></i>
+          </div>
+          <h3>IT Strategy & Planning</h3>
+          <p>Develop a roadmap for technology that supports your business objectives</p>
+          
+          <div class="service-features">
+            <h4><i class="fas fa-check-circle"></i> Key Features</h4>
+            <ul>
+              <li>Technology roadmap development</li>
+              <li>Digital transformation strategy</li>
+              <li>IT budget planning</li>
+              <li>Vendor selection assistance</li>
+              <li>ROI analysis</li>
+              <li>Implementation planning</li>
+            </ul>
+          </div>
+          
+          <div class="service-cta">
+            <a href="contact.html" class="cta-button">Learn More</a>
+          </div>
+        </div>
+        
+        <!-- System Audit -->
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>Technology Assessment</h3>
+          <p>Comprehensive evaluation of your current IT infrastructure and systems</p>
+          
+          <div class="service-features">
+            <h4><i class="fas fa-check-circle"></i> Key Features</h4>
+            <ul>
+              <li>Infrastructure evaluation</li>
+              <li>Security vulnerability assessment</li>
+              <li>Performance benchmarking</li>
+              <li>Compliance review</li>
+              <li>Gap analysis</li>
+              <li>Detailed audit report</li>
+            </ul>
+          </div>
+          
+          <div class="service-cta">
+            <a href="contact.html" class="cta-button">Learn More</a>
+          </div>
+        </div>
+        
+        <!-- Cloud Solutions -->
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-cloud"></i>
+          </div>
+          <h3>Cloud Strategy</h3>
+          <p>Migrate to the cloud with confidence and optimize your cloud investments</p>
+          
+          <div class="service-features">
+            <h4><i class="fas fa-check-circle"></i> Key Features</h4>
+            <ul>
+              <li>Cloud readiness assessment</li>
+              <li>Migration planning</li>
+              <li>Cost optimization</li>
+              <li>Security configuration</li>
+              <li>Multi-cloud strategy</li>
+              <li>Ongoing management</li>
+            </ul>
+          </div>
+          
+          <div class="service-cta">
+            <a href="contact.html" class="cta-button">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach Section -->
+  <section class="approach">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Consultancy Approach</h2>
+        <p>A proven methodology to deliver measurable results for your business</p>
+      </div>
+      
+      <div class="approach-steps">
+        <div class="approach-step">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Discovery</h3>
+          <p>Understand your business goals and challenges</p>
+        </div>
+        
+        <div class="approach-step">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Assessment</h3>
+          <p>Evaluate current systems and processes</p>
+        </div>
+        
+        <div class="approach-step">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Strategy</h3>
+          <p>Develop customized recommendations</p>
+        </div>
+        
+        <div class="approach-step">
+          <div class="step-number">4</div>
+          <h3 class="step-title">Implementation</h3>
+          <p>Execute the plan with expert guidance</p>
+        </div>
+        
+        <div class="approach-step">
+          <div class="step-number">5</div>
+          <h3 class="step-title">Optimization</h3>
+          <p>Continuous improvement and support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section class="case-studies">
+    <div class="container">
+      <div class="section-title">
+        <h2>Consultancy Success Stories</h2>
+        <p>Real-world examples of how we've helped businesses transform their technology</p>
+      </div>
+      
+      <!-- Case Study 1 -->
+      <div class="case-study">
+        <div class="case-study-image">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="IT Infrastructure Case Study">
+        </div>
+        <div class="case-study-content">
+          <h3>Manufacturing Company IT Overhaul</h3>
+          <p>A mid-sized manufacturer was struggling with outdated systems causing production delays and security vulnerabilities. Our comprehensive assessment identified critical areas for improvement.</p>
+          
+          <div class="case-study-results">
+            <h4>Key Results:</h4>
+            <ul>
+              <li>35% reduction in system downtime</li>
+              <li>50% faster reporting processes</li>
+              <li>Enhanced security compliance</li>
+              <li>20% cost savings on IT operations</li>
+              <li>Scalable infrastructure for growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Case Study 2 -->
+      <div class="case-study">
+        <div class="case-study-image">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Cloud Migration Case Study">
+        </div>
+        <div class="case-study-content">
+          <h3>Financial Services Cloud Migration</h3>
+          <p>A regional financial institution needed to modernize their infrastructure while maintaining strict compliance requirements. We developed a phased cloud migration strategy.</p>
+          
+          <div class="case-study-results">
+            <h4>Key Results:</h4>
+            <ul>
+              <li>Successful migration of 90% of workloads</li>
+              <li>40% improvement in application performance</li>
+              <li>Maintained 100% compliance throughout</li>
+              <li>30% reduction in infrastructure costs</li>
+              <li>Improved disaster recovery capabilities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to Optimize Your Technology?</h2>
+      <p>With 20+ successful projects including Yavcon Group and various business transformations, we have the expertise to guide your technology strategy.</p>
+      
+      <div class="cta-buttons">
+        <a href="contact.html" class="cta-button">Get Started</a>
+        <a href="tel:+254797248710" class="secondary-button">
+          <i class="fas fa-phone"></i> Call Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">
+            <img src="assets/logo.png" alt="Saffrons Tech Solutions">
+            <span class="footer-logo-text">Saffrons Tech</span>
+          </div>
+          <p>Professional IT consultancy and technology solutions with 20+ successful projects delivered.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="it-consultancy.html">IT Consultancy</a></li>
+            <li><a href="web-development.html">Web Development</a></li>
+            <li><a href="cybersecurity.html">Cybersecurity</a></li>
+            <li><a href="cloud.html">Cloud Solutions</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-phone-alt"></i>
+              <a href="tel:+254797248710">+254 797 248 710</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:info@saffronstech.com">info@saffronstech.com</a>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Nairobi, Kenya</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Mon-Fri: 8:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2024 Saffrons Tech Solutions. All rights reserved. | Designed by Aron Savari</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav ul');
+    
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+    
+    // Close mobile menu when link is clicked
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('active');
+      });
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

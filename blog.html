@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Saffrons Tech Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff9933, #003366);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Blog Section */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-post {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 153, 51, 0.5);
+        }
+
+        .blog-post img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .blog-post-content {
+            padding: 20px;
+        }
+
+        .blog-post h3 {
+            font-size: 1.5rem;
+            color: #ff9933;
+            margin-bottom: 10px;
+        }
+
+        .blog-post p {
+            font-size: 1rem;
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .blog-post a {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #ff9933;
+            color: #121212;
+            font-weight: bold;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .blog-post a:hover {
+            background: #e68a00;
+        }
+
+        /* Footer */
+        footer {
+            background: #003366;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Saffrons Tech Solutions</h1>
+        <p>Insights and Updates from the World of IT</p>
+    </header>
+    <div class="container">
+        <section class="blog-grid">
+            <div class="blog-post">
+                <img src="assets/blog1.jpg" alt="Cloud Computing Trends">
+                <div class="blog-post-content">
+                    <h3>Cloud Computing Trends</h3>
+                    <p>Explore the latest innovations in cloud technology and how they can benefit your business.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <img src="assets/blog2.jpg" alt="Cybersecurity Best Practices">
+                <div class="blog-post-content">
+                    <h3>Cybersecurity Best Practices</h3>
+                    <p>Protect your business from cyber threats with our expert security insights.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <img src="assets/blog3.jpg" alt="IT Infrastructure Optimization">
+                <div class="blog-post-content">
+                    <h3>IT Infrastructure Optimization</h3>
+                    <p>Learn how to enhance your IT systems for maximum efficiency and performance.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2025 Saffrons Tech Solutions. All rights reserved.</p>
+    </footer>
+</body>
+</html>

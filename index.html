@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saffrons Tech Solutions | IT Services & Cybersecurity</title>
+  <meta name="description" content="Professional IT solutions including cybersecurity, network setup, cloud computing and web development in Nairobi, Kenya">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset default styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      color: #333;
+    }
+
+    /* Background pattern for the body */
+    body {
+      background-color: #f8f9fa;
+      background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+    }
+
+    /* Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: rgba(0, 20, 41, 0.9);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav ul li a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: #4facfe;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover:after {
+      width: 100%;
+    }
+
+    nav ul li a:hover {
+      color: #4facfe;
+    }
+
+    .cta-button {
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+    }
+
+    /* Hamburger Menu for Mobile */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Hero Section Styles */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 120px 5%;
+      background: linear-gradient(rgba(0, 20, 41, 0.85), rgba(0, 20, 41, 0.9)), 
+                  url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      min-height: 80vh;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .cta-button-outline {
+      padding: 10px 20px;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button-outline:hover {
+      background: white;
+      color: #007BFF;
+    }
+
+    .hero-image {
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* About Section Styles */
+    .about {
+      padding: 100px 5%;
+      background: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(0, 20, 41, 0.1), transparent);
+    }
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-section {
+      margin-bottom: 80px;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #001429;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .section-title p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .services-grid, .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card, .reason-card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .service-card:before, .reason-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .service-card:hover, .reason-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card i, .reason-card i {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #4facfe;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .service-card h3, .reason-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #001429;
+    }
+
+    .service-card p, .reason-card p {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .learn-more {
+      color: #4facfe;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .learn-more i {
+      margin-left: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    .learn-more:hover {
+      color: #3a8fd4;
+    }
+
+    .learn-more:hover i {
+      transform: translateX(5px);
+    }
+
+    .team-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      background: linear-gradient(rgba(248, 249, 250, 0.9), rgba(248, 249, 250, 0.9)), 
+                  url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+      padding: 50px;
+      border-radius: 10px;
+    }
+
+    .team-text {
+      flex: 1;
+    }
+
+    .team-text p {
+      margin-bottom: 15px;
+    }
+
+    .team-member {
+      font-weight: 600;
+      color: #001429;
+      margin-top: 20px;
+    }
+
+    .team-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .team-image img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      padding: 60px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section:before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .cta-section:after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-section .contact {
+      padding: 12px 30px;
+      background: white;
+      color: #4facfe;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .cta-section .contact:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer Styles */
+    footer {
+      background: #001429;
+      color: white;
+      padding: 80px 5% 30px;
+      position: relative;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .footer-logo span {
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .footer-brand p {
+      font-size: 1rem;
+      color: #aaa;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .footer-links h3, .footer-contact h3, .footer-social h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: white;
+      position: relative;
+    }
+
+    .footer-links h3:after, .footer-contact h3:after, .footer-social h3:after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 2px;
+      bottom: -10px;
+      left: 0;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .footer-links ul, .footer-contact ul {
+      list-style: none;
+    }
+
+    .footer-links ul li, .footer-contact ul li {
+      margin: 15px 0;
+    }
+
+    .footer-links ul li a, .footer-contact ul li a {
+      color: #aaa;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-links ul li a:hover, .footer-contact ul li a:hover {
+      color: #4facfe;
+      transform: translateX(5px);
+    }
+
+    .footer-contact ul li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-contact ul li i {
+      color: #4facfe;
+      width: 20px;
+    }
+
+    .footer-social .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .footer-social .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .footer-social .social-icons a:hover {
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      margin-top: 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Media Queries for Mobile */
+    @media (max-width: 992px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 100px 5%;
+      }
+
+      .hero-content {
+        margin-bottom: 50px;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .team-content {
+        flex-direction: column;
+      }
+
+      .team-image {
+        margin-top: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(0, 20, 41, 0.95);
+        position: absolute;
+        top: 80px;
+        left: 0;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 15px 0;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .cta-section {
+        padding: 40px 20px;
+      }
+
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .service-card, .reason-card {
+        padding: 20px;
+      }
+
+      .team-content {
+        padding: 30px 20px;
+      }
+
+      .cta-section h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="assets/logo.png" alt="Saffrons Tech Solutions Logo">
+      <span>Saffrons Tech Solutions</span>
+    </div>
+    <nav>
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Empowering Your Digital Future</h1>
+      <p>Innovative IT solutions tailored to help your business thrive in the digital age. We provide comprehensive cybersecurity, cloud computing, and network solutions.</p>
+      <div class="hero-buttons">
+        <a href="contact.html"><button class="cta-button">Get Started</button></a>
+        <a href="services.html"><button class="cta-button-outline">Our Services</button></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=2070" alt="Tech Solutions">
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="about-container">
+      <!-- Who We Are -->
+      <div class="about-section">
+        <div class="section-title">
+          <h2>Who We Are</h2>
+          <p>Your trusted partner in IT consultancy, cybersecurity, and digital transformation. We specialize in delivering cutting-edge IT solutions that empower businesses to thrive.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-bullseye"></i>
+            <h3>Our Mission</h3>
+            <p>To provide innovative and reliable IT solutions that drive business growth and digital transformation.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-eye"></i>
+            <h3>Our Vision</h3>
+            <p>To be the leading provider of IT solutions in East Africa, recognized for excellence and innovation.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-handshake"></i>
+            <h3>Our Values</h3>
+            <p>Integrity, Innovation, Customer Focus, and Excellence guide everything we do.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- What We Do -->
+      <div class="about-section">
+        <div class="section-title">
+          <h2>What We Do</h2>
+          <p>We offer comprehensive IT services designed to meet the unique needs of your business.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-network-wired"></i>
+            <h3>IT Consultancy</h3>
+            <p>Expert guidance on IT infrastructure, software solutions, and system optimization.</p>
+            <a href="it-consultancy.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Cybersecurity</h3>
+            <p>Protect your business from cyber threats with our robust security measures.</p>
+            <a href="cybersecurity.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-wifi"></i>
+            <h3>Network Solutions</h3>
+            <p>Reliable networking solutions for seamless communication and data transfer.</p>
+            <a href="networking.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-code"></i>
+            <h3>Web Development</h3>
+            <p>Custom-built, responsive websites tailored to your business needs.</p>
+            <a href="web-development.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-cloud"></i>
+            <h3>Cloud Computing</h3>
+            <p>Scalable and secure cloud-based solutions for modern businesses.</p>
+            <a href="cloud-computing.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-server"></i>
+            <h3>IT Infrastructure</h3>
+            <p>Comprehensive infrastructure solutions to support your business growth.</p>
+            <a href="it-infrastructure.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us -->
+      <div class="about-section">
+        <div class="section-title">
+          <h2>Why Choose Us?</h2>
+          <p>Discover what sets us apart from other IT service providers.</p>
+        </div>
+        <div class="reasons-grid">
+          <div class="reason-card">
+            <i class="fas fa-certificate"></i>
+            <h3>Certified Experts</h3>
+            <p>Our team holds industry certifications and stays current with the latest technologies.</p>
+          </div>
+          <div class="reason-card">
+            <i class="fas fa-lock"></i>
+            <h3>Security Focus</h3>
+            <p>We prioritize the safety of your data and network, ensuring business continuity.</p>
+          </div>
+          <div class="reason-card">
+            <i class="fas fa-users"></i>
+            <h3>Client-Centric</h3>
+            <p>Tailored IT solutions designed specifically for your business requirements.</p>
+          </div>
+          <div class="reason-card">
+            <i class="fas fa-rocket"></i>
+            <h3>Innovation Driven</h3>
+            <p>We help businesses leverage modern technology for efficiency and success.</p>
+          </div>
+          <div class="reason-card">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Round-the-clock technical support when you need it most.</p>
+          </div>
+          <div class="reason-card">
+            <i class="fas fa-hand-holding-usd"></i>
+            <h3>Cost Effective</h3>
+            <p>Quality solutions at competitive prices with measurable ROI.</p>
+          </div>
+        </div>
+      </div>
+
+     <!-- Our Team -->
+<div class="about-section" style="text-align: center; padding: 50px 20px; background-color: #f8f9fa;">
+  <div class="section-title">
+    <h2 style="font-size: 2.5rem; font-weight: bold; color: #333; text-transform: uppercase; margin-bottom: 10px; animation: fadeInUp 1s ease-in-out;">
+      Our Team
+    </h2>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 30px;">
+      Meet the professionals behind Saffrons Tech Solutions
+    </p>
+  </div>
+
+  <div class="team-content" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px;">
+    <div class="team-text" style="flex: 1; max-width: 500px; text-align: left;">
+      <p style="font-size: 1.1rem; line-height: 1.6; color: #444; opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease-in-out forwards;">
+        At the heart of Saffrons Tech Solutions is a team of passionate IT professionals dedicated to delivering cutting-edge solutions. Our team combines technical expertise with business acumen to provide solutions that drive real results.
+      </p>
+      <p style="font-size: 1.1rem; line-height: 1.6; color: #444; opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease-in-out forwards; animation-delay: 0.3s;">
+        We believe in continuous learning and stay at the forefront of technology trends to ensure we deliver the most effective solutions to our clients.
+      </p>
+      <p class="team-member" style="font-weight: bold; margin-top: 15px; opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease-in-out forwards; animation-delay: 0.6s;">
+        <strong>Aron Savari</strong> – Founder & Lead Consultant<br>
+        With years of experience in IT, networking, and cybersecurity, Aron leads the team with a vision to provide affordable and reliable IT services to businesses in Nairobi and beyond.
+      </p>
+      <a href="#" class="learn-more" style="display: inline-block; margin-top: 20px; padding: 10px 20px; font-size: 1.1rem; font-weight: bold; color: #fff; background: #007bff; border-radius: 5px; transition: 0.3s ease-in-out; text-decoration: none;">
+        Advance With Us <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="team-image">
+      <img src="assets/aron.jpg" alt="Our Team" style="max-width: 300px; border-radius: 15px; transition: transform 0.5s ease-in-out;">
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .team-image img:hover {
+      transform: scale(1.1);
+    }
+    .learn-more:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</div>
+
+
+      <!-- Call to Action -->
+      <div class="cta-section">
+        <h2>Ready to Transform Your Business?</h2>
+        <p>Contact us today to schedule a consultation and discover how we can help your business grow with innovative IT solutions.</p>
+        <a href="contact.html">
+          <button class="contact">Get In Touch</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/logo.png" alt="Saffrons Tech Solutions Logo">
+            <span>Saffrons Tech</span>
+          </div>
+          <p>Empowering businesses with innovative IT solutions. We specialize in network setup, cybersecurity, cloud computing, and managed IT support across Kenya.</p>
+          <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="https://www.linkedin.com/in/savari-kingoo-b54b02292/" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://x.com/SavariKingoo" target="_blank" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="https://www.facebook.com/aron.job" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.instagram.com/saffronstech" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="professionals.html">Our Team</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>
+              <i class="fas fa-phone-alt"></i>
+              <a href="tel:+254797248710">+254 797 248 710</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:info@saffronstech.com">savarikingoo@gmail.com</a>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Nairobi, Kenya</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Mon-Fri: 8:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Saffrons Tech Solutions. All rights reserved. | Designed by <a href="https://saffronstech.com" style="color: #4facfe;">Saffrons Tech Team</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle mobile navigation
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+
+    menuToggle.addEventListener('click', () => {
+      navUl.classList.toggle('active');
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', () => {
+        navUl.classList.remove('active');
+      });
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
